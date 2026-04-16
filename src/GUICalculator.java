@@ -290,7 +290,7 @@ public class GUICalculator extends JFrame {
                 default         -> b;
             };
             operand1 = result;
-            setDisplay(engine.formatResult(result));
+            setDisplay(engine.getResult(result));
         } catch (ArithmeticException ex) {
             setDisplay(ex.getMessage());
             operand1 = 0;
@@ -310,7 +310,7 @@ public class GUICalculator extends JFrame {
                 case "negate"     -> engine.negate(val);
                 default           -> val;
             };
-            setDisplay(engine.formatResult(result));
+            setDisplay(engine.getResult(result));
             // Update operand1 so chained operations work correctly
             if (newEntry || justEvaluated) {
                 operand1 = result;

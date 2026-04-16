@@ -1,19 +1,19 @@
 public interface CalculatorOperations {
 
     // Arithmetic operations
-    double add(double a, double b);
-    double subtract(double a, double b);
-    double multiply(double a, double b);
-    double divide(double a, double b);
+    double add(double num1, double num2);
+    double subtract(double num1, double num2);
+    double multiply(double num1, double num2);
+    double divide(double num1, double num2);
 
     // Scientific / special operations
-    double percent(double a);
-    double reciprocal(double a);
-    double square(double a);
-    double squareRoot(double a);
+    double percent(double num);
+    double reciprocal(double num);
+    double square(double num);
+    double squareRoot(double num);
 
     // Sign toggle
-    double negate(double a);
+    double negate(double num);
 
     // Memory operations
     void   memoryStore(double value);
@@ -24,5 +24,5 @@ public interface CalculatorOperations {
     boolean hasMemory();
 
     // Display formatting
-    String formatResult(double value);
+    String getResult(double value);
 }

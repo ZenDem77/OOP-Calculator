@@ -6,58 +6,58 @@ public class CalculatorEngine implements CalculatorOperations {
     // ── Arithmetic ────────────────────────────────────────────────────────────
 
     @Override
-    public double add(double a, double b) {
-        return a + b;
+    public double add(double num1, double num2) {
+        return num1 + num2;
     }
 
     @Override
-    public double subtract(double a, double b) {
-        return a - b;
+    public double subtract(double num1, double num2) {
+        return num1 - num2;
     }
 
     @Override
-    public double multiply(double a, double b) {
-        return a * b;
+    public double multiply(double num1, double num2) {
+        return num1 * num2;
     }
 
     @Override
-    public double divide(double a, double b) {
-        if (b == 0) throw new ArithmeticException("Cannot divide by zero");
-        return a / b;
+    public double divide(double num1, double num2) {
+        if (num2 == 0) throw new ArithmeticException("Cannot divide by zero");
+        return num1 / num2;
     }
 
     // ── Scientific / Special ──────────────────────────────────────────────────
 
     @Override
-    public double percent(double a) {
-        return a / 100.0;
+    public double percent(double num) {
+        return num / 100.0;
     }
 
     @Override
-    public double reciprocal(double a) {
-        if (a == 0) throw new ArithmeticException("Cannot divide by zero");
-        return 1.0 / a;
+    public double reciprocal(double num) {
+        if (num == 0) throw new ArithmeticException("Cannot divide by zero");
+        return 1.0 / num;
     }
 
     @Override
-    public double square(double a) {
-        return a * a;
+    public double square(double num) {
+        return num * num;
     }
 
     @Override
-    public double squareRoot(double a) {
-        if (a < 0) throw new ArithmeticException("Invalid input");
-        return Math.sqrt(a);
+    public double squareRoot(double num) {
+        if (num < 0) throw new ArithmeticException("Invalid input");
+        return Math.sqrt(num);
     }
 
     // ── Sign ──────────────────────────────────────────────────────────────────
 
     @Override
-    public double negate(double a) {
-        return -a;
+    public double negate(double num) {
+        return -num;
     }
 
-    // ── Memory ────────────────────────────────────────────────────────────────
+    // ── Memory (Setters) ──────────────────────────────────────────────────────
 
     @Override
     public void memoryStore(double value) {
@@ -95,25 +95,18 @@ public class CalculatorEngine implements CalculatorOperations {
 
     // ── Display formatting ────────────────────────────────────────────────────
 
-    /**
-     * If the result is a whole number (e.g. 23.0), return "23".
-     * Otherwise return up to 10 significant digits, stripping trailing zeros.
-     */
     @Override
-    public String formatResult(double value) {
+    public String getResult(double value) {
         if (Double.isInfinite(value)) return "Cannot divide by zero";
         if (Double.isNaN(value))      return "Invalid input";
 
-        if (value == Math.floor(value) && !Double.isInfinite(value)
-                && Math.abs(value) < 1e15) {
-            return String.valueOf((long) value);
+        // Check if value is effectively an integer
+        if (Math.abs(value - Math.round(value)) < 1e-12) { // tolerance for floating-point
+            // Return as integer (no decimal point)
+            return String.valueOf((long) Math.round(value));
+        } else {
+            // Format with exactly two decimal places
+            return String.format("%.2f", value);
         }
-
-        // Up to 10 significant digits; strip trailing zeros
-        String s = String.format("%.10g", value);
-        if (s.contains(".")) {
-            s = s.replaceAll("0+$", "").replaceAll("\\.$", "");
-        }
-        return s;
     }
 }
